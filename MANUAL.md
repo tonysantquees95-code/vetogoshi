@@ -19,5 +19,6 @@ Uma linha por mudança que valha lembrar (a mais nova em cima). O Painel Dev tam
 
 | Data | O que mudou | Onde |
 | --- | --- | --- |
+| 2026-12-11 | Exceções de segurança com trecho exato por linha (antes o trecho vazio liberava o arquivo inteiro) e Dependabot mensal | `app/teste/seguranca.permitidos.json`, `.github/dependabot.yml` |
 | 2026-11-28 | Celular estreito: os nomes dos botões de cuidado não grudam mais | `app/src/vetogoshi.css` |
 | 2026-11-27 | Manual criado | `MANUAL.md` |
