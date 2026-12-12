@@ -97,7 +97,7 @@ jobs:
       # A chave de assinatura fica guardada (cifrada) no servidor da Vênus: cada versão instala por cima da anterior.
       - name: Assinar o APK
         run: bash .github/assinar-apk.sh app/android/app/build/outputs/apk/debug/app-debug.apk
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: vetogoshi-android
           path: app/android/app/build/outputs/apk/debug/app-debug.apk
