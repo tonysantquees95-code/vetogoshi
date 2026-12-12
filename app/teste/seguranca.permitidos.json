@@ -1,4 +1,50 @@
 [
-  { "regra": "html", "arquivo": "src/vetogoshi.js", "trecho": "", "motivo": "telas montadas só com textos fixos do jogo; o nome digitado passa por esc() e é conferido em seguranca-vetogoshi.test.mjs" },
-  { "regra": "html", "arquivo": "src/jogos.js", "trecho": "", "motivo": "telas dos minijogos só com textos fixos e números; nada digitado pela pessoa entra aqui" }
+  {
+    "regra": "html",
+    "arquivo": "src/vetogoshi.js",
+    "trecho": "$(\"#barras\").innerHTML",
+    "motivo": "barras de estado montadas com rótulos fixos do jogo e números arredondados; nome digitado não entra aqui"
+  },
+  {
+    "regra": "html",
+    "arquivo": "src/vetogoshi.js",
+    "trecho": "$(\"#acoes\").innerHTML",
+    "motivo": "botões de ação com textos e ícones fixos do jogo; nada digitado pela pessoa"
+  },
+  {
+    "regra": "html",
+    "arquivo": "src/vetogoshi.js",
+    "trecho": "nav.innerHTML",
+    "motivo": "navegação de salas com nomes fixos e contador de moedas (número); nada digitado pela pessoa"
+  },
+  {
+    "regra": "html",
+    "arquivo": "src/vetogoshi.js",
+    "trecho": "$(\"#folhaCorpo\").innerHTML = html",
+    "motivo": "folha recebe só telas montadas pelo próprio jogo; o nome digitado passa por esc() antes (conferido em seguranca-vetogoshi.test.mjs)"
+  },
+  {
+    "regra": "html",
+    "arquivo": "src/vetogoshi.js",
+    "trecho": "$(\"#especies\").innerHTML",
+    "motivo": "lista de espécies do catálogo fixo do jogo; nada digitado pela pessoa"
+  },
+  {
+    "regra": "html",
+    "arquivo": "src/vetogoshi.js",
+    "trecho": "$(\"#btnSom\").innerHTML",
+    "motivo": "ícone fixo de som ligado/desligado; sem texto de fora"
+  },
+  {
+    "regra": "html",
+    "arquivo": "src/jogos.js",
+    "trecho": "$(\"#folhaCorpo\").innerHTML = `<div class=\"jogo-wrap\">",
+    "motivo": "moldura do minijogo com canvas e controles fixos; nada digitado pela pessoa"
+  },
+  {
+    "regra": "html",
+    "arquivo": "src/jogos.js",
+    "trecho": "$(\"#folhaCorpo\").innerHTML = `<div class=\"resultado\">",
+    "motivo": "resultado do minijogo com textos fixos e números (estrelas/moedas); nada digitado pela pessoa"
+  }
 ]

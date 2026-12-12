@@ -29,6 +29,8 @@ const ARQ = arquivos();
 const lerTexto = (f) => { try { const b = readFileSync(join(raiz, f)); return b.length > 2_000_000 || b.includes(0) ? "" : b.toString("utf8"); } catch { return ""; } };
 const permitidos = existsSync(join(aqui, "seguranca.permitidos.json")) ? JSON.parse(readFileSync(join(aqui, "seguranca.permitidos.json"), "utf8")) : [];
 const liberado = (regra, f, linha) => permitidos.some((p) => p.regra === regra && f.endsWith(p.arquivo) && linha.includes(p.trecho) && String(p.motivo || "").length > 8);
+// Trecho vazio casaria com qualquer linha e liberaria o arquivo inteiro: exceção tem que apontar a linha exata.
+for (const p of permitidos) assert.ok(String(p.trecho || "").trim().length >= 3, `seguranca.permitidos.json: exceção de ${p.arquivo} sem trecho (liberaria o arquivo inteiro)`);
 const EH_TESTE = /(^|\/)(teste|teste-visual|test|tests|__tests__)\//i;
 const EH_CODIGO = /\.(m?[jt]sx?|kt|java|rs)$/;
 
